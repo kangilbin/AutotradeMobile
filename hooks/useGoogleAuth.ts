@@ -1,7 +1,7 @@
 import * as Google from 'expo-auth-session/providers/google';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useCallback } from 'react';
-import { Alert } from 'react-native';
+import { Alert, Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 import { router } from 'expo-router';
 import { jwtDecode } from 'jwt-decode';
@@ -18,11 +18,17 @@ const GOOGLE_CLIENT_ID = {
     androidClientId: '824816114114-31bao15efp0hbps53iksa0qpucjiaunj.apps.googleusercontent.com',
 };
 
+// 라이브러리 기본값은 실행 중인 번들 ID로 redirect URI를 만든다.
+// SideStore 등 무료 계정 사이드로드는 번들 ID 뒤에 팀 ID를 붙여(com.my.autotradeapp.XXXX)
+// 구글 iOS 클라이언트에 등록된 값과 달라지고 400 이 나므로, 원래 번들 ID로 고정한다.
+const IOS_REDIRECT_URI = 'com.my.autotradeapp:/oauthredirect';
+
 export const useGoogleAuth = () => {
     const [request, response, promptAsync] = Google.useAuthRequest({
         webClientId: GOOGLE_CLIENT_ID.webClientId,
         iosClientId: GOOGLE_CLIENT_ID.iosClientId,
         androidClientId: GOOGLE_CLIENT_ID.androidClientId,
+        redirectUri: Platform.OS === 'ios' ? IOS_REDIRECT_URI : undefined,
         scopes: ['openid', 'profile', 'email'],
         extraParams: {
             access_type: 'offline',  // refresh_token 요청
