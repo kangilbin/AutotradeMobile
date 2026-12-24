@@ -20,6 +20,7 @@ export default function SwingScreen() {
     const {
         swingList,
         summary,
+        accountExpired,
         loading,
         refreshing,
         loadData,
@@ -41,9 +42,9 @@ export default function SwingScreen() {
     const handleSwingPress = useCallback((swing: SwingItem) => {
         router.push({
             pathname: '/swing/detail',
-            params: { swingData: JSON.stringify(swing) }
+            params: { swingData: JSON.stringify(swing), accountExpired: accountExpired ? 'Y' : 'N' }
         });
-    }, [router]);
+    }, [router, accountExpired]);
 
     const renderSwingItem = useCallback(({ item }: { item: SwingItem }) => (
         <SwingCard item={item} onPress={handleSwingPress} mrktCode={mrktCode} />
@@ -85,6 +86,14 @@ export default function SwingScreen() {
 
     return (
         <View style={styles.container}>
+            {accountExpired && (
+                <View style={styles.expiredBanner}>
+                    <Ionicons name="alert-circle" size={18} color={Colors.warning} />
+                    <Text style={styles.expiredText}>
+                        모의투자 기간이 끝난 계좌입니다. 스윙이 모두 비활성화되었고 새로 활성화할 수 없습니다.
+                    </Text>
+                </View>
+            )}
             <SwingSummaryCard summary={summary} mrktCode={mrktCode} />
             <FlatList
                 style={styles.listContainer}
@@ -111,6 +120,23 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: Colors.background,
+    },
+    expiredBanner: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: Spacing.sm,
+        marginHorizontal: Spacing.lg,
+        marginTop: Spacing.md,
+        padding: Spacing.md,
+        borderRadius: BorderRadius.md,
+        backgroundColor: Colors.errorLight,
+        borderWidth: 1,
+        borderColor: Colors.warning,
+    },
+    expiredText: {
+        flex: 1,
+        fontSize: FontSizes.sm,
+        color: Colors.textPrimary,
     },
     listContainer: {
         flex: 1,

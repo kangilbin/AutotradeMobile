@@ -4,6 +4,9 @@ import { MarketCode } from './market';
 export type SwingListResponse = {
     list: SwingItem[];
     summary: SwingSummary;
+    // 모의투자 기간이 끝난 계좌면 true — 보유·잔고는 읽을 수 없고(0으로 내려온다) 스윙은 서버가 모두 비활성화했다.
+    // 이 계좌의 스윙은 활성화할 수 없다 (서버도 409 ACCOUNT_EXPIRED 로 거부한다)
+    ACCOUNT_EXPIRED?: boolean;
 }
 
 // 스윙 아이템 타입

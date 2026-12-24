@@ -27,6 +27,8 @@ export default function SwingDetailScreen() {
     const [swingData, setSwingData] = useState<SwingItem | null>(null);
     const account = useAccountStore((state) => state.account);
     const mrktCode = useMarketStore((s) => s.mrktCode);
+    // 목록 조회가 만료(ACCOUNT_EXPIRED)를 알려준 계좌 — 활성화만 막는다 (비활성화·삭제·조회는 그대로)
+    const accountExpired = params.accountExpired === 'Y';
 
     // 실제 매도 주문은 Alert 확인 버튼 안에서 나간다.
     // 즉 AppButton/AppTouchable 의 재진입 가드는 "Alert 을 여는 것"까지만 막아주고
@@ -71,7 +73,12 @@ export default function SwingDetailScreen() {
 
     const handleSwingActivation = async () => {
         if (!swingData) return;
-        
+
+        if (accountExpired && swingData.USE_YN !== 'Y') {
+            Alert.alert('활성화 불가', '모의투자 기간이 끝난 계좌의 스윙은 활성화할 수 없습니다.');
+            return;
+        }
+
         const action = swingData.USE_YN === 'Y' ? '비활성화' : '활성화';
         const newActiveYn = swingData.USE_YN === 'Y' ? 'N' : 'Y';
         
@@ -93,7 +100,9 @@ export default function SwingDetailScreen() {
                             setSwingData(prev => prev ? { ...prev, USE_YN: newActiveYn } : null);
                             Alert.alert('성공', `스윙이 ${action}되었습니다.`, [{ text: '확인' }]);
                         } catch (error) {
-                            Alert.alert('오류', '스윙 상태 변경 중 오류가 발생했습니다.', [{ text: '확인' }]);
+                            // 서버가 사유를 주는 거부(예: 모의투자 기간 만료 계좌 활성화)는 그 메시지를 보여 준다
+                            const serverMessage = (error as any)?.response?.data?.message;
+                            Alert.alert('오류', serverMessage || '스윙 상태 변경 중 오류가 발생했습니다.', [{ text: '확인' }]);
                         }
                     },
                 },
@@ -158,6 +167,7 @@ export default function SwingDetailScreen() {
                                 ST_CODE: swingData.ST_CODE,
                                 MRKT_CODE: swingMrktCode,
                                 QTY: swingData.HLDG_QTY,
+                                SWING_ID: swingData.SWING_ID,
                             });
                             if (result) {
                                 Alert.alert('매도 완료', '전량 매도 주문이 접수되었습니다.');
@@ -348,11 +358,12 @@ export default function SwingDetailScreen() {
                     <AppButton
                         style={[
                             styles.primaryButton,
-                            { backgroundColor: swingData.USE_YN === 'Y' ? '#E74C3C' : '#4ECDC4' }
+                            { backgroundColor: swingData.USE_YN === 'Y' ? '#E74C3C' : accountExpired ? '#95A5A6' : '#4ECDC4' }
                         ]}
                         textStyle={styles.primaryButtonText}
                         onPress={handleSwingActivation}
-                        title={swingData.USE_YN === 'Y' ? '비활성화' : '활성화'}
+                        disabled={accountExpired && swingData.USE_YN !== 'Y'}
+                        title={swingData.USE_YN === 'Y' ? '비활성화' : accountExpired ? '기간 만료' : '활성화'}
                         icon={
                             <Ionicons
                                 name={swingData.USE_YN === 'Y' ? 'pause-circle' : 'play-circle'}

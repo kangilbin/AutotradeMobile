@@ -5,6 +5,7 @@ import { SwingItem, SwingSummary } from '../types/swing';
 interface UseSwingDataReturn {
     swingList: SwingItem[];
     summary: SwingSummary | null;
+    accountExpired: boolean;
     loading: boolean;
     refreshing: boolean;
     loadData: () => Promise<void>;
@@ -18,6 +19,7 @@ interface UseSwingDataReturn {
 export const useSwingData = (accountNo: string | undefined, mrktCode: string = 'J'): UseSwingDataReturn => {
     const [swingList, setSwingList] = useState<SwingItem[]>([]);
     const [summary, setSummary] = useState<SwingSummary | null>(null);
+    const [accountExpired, setAccountExpired] = useState(false);
     const [loading, setLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
     const [dataMrktCode, setDataMrktCode] = useState(mrktCode);
@@ -31,6 +33,7 @@ export const useSwingData = (accountNo: string | undefined, mrktCode: string = '
         setDataMrktCode(mrktCode);
         setSwingList([]);
         setSummary(null);
+        setAccountExpired(false);
         setLoading(true);
     }
 
@@ -55,6 +58,7 @@ export const useSwingData = (accountNo: string | undefined, mrktCode: string = '
             if (listData) {
                 setSwingList(listData.list);
                 setSummary(listData.summary);
+                setAccountExpired(listData.ACCOUNT_EXPIRED === true);
             }
         } catch (error) {
             console.error('스윙 데이터 로드 실패:', error);
@@ -77,6 +81,7 @@ export const useSwingData = (accountNo: string | undefined, mrktCode: string = '
     return {
         swingList,
         summary,
+        accountExpired,
         loading,
         refreshing,
         loadData,
