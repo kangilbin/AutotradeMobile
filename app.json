@@ -2,7 +2,7 @@
   "expo": {
     "name": "오토스윙",
     "slug": "autoTradeApp",
-    "scheme": "autoTradeApp",
+    "scheme": "autotradeapp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -40,6 +40,7 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
+      "./plugins/withoutPushEntitlement",
       [
         "expo-notifications",
         {
