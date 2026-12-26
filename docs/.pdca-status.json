@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "lastUpdated": "2026-05-30T09:27:02.393Z",
+  "lastUpdated": "2026-11-02T16:05:21.016Z",
   "activeFeatures": [
     "backtesting-flat",
     "stock-add-theme-unify",
@@ -21,10 +21,25 @@
     "auth-key - Gap 분석",
     "foreign-stock Gap 분석",
     "stock-price",
-    "swing-sell-all Gap 분석 완료"
+    "swing-sell-all Gap 분석 완료",
+    "trade_history",
+    "trading",
+    "scratchpad",
+    "(auth)",
+    "plugins"
   ],
-  "primaryFeature": "backtesting-flat",
+  "primaryFeature": "swing-mock-capital",
   "features": {
+    "swing-mock-capital": {
+      "phase": "check",
+      "startedAt": "2026-06-24T13:00:00.000Z",
+      "planDoc": null,
+      "designDoc": null,
+      "analysisDoc": "docs/03-analysis/swing-mock-capital.analysis.md",
+      "reportDoc": null,
+      "matchRate": 95,
+      "iterationCount": 0
+    },
     "backtesting-flat": {
       "phase": "do",
       "startedAt": "2026-05-24T11:30:00.000Z",
@@ -64,9 +79,9 @@
       "documents": {},
       "timestamps": {
         "started": "2026-03-03T12:33:15.721Z",
-        "lastUpdated": "2026-05-07T13:12:07.368Z"
+        "lastUpdated": "2026-11-02T16:05:21.016Z"
       },
-      "lastFile": "/Users/apple/WebstormProjects/AutotradeMobile/app/(tabs)/stock/add.tsx"
+      "lastFile": "/Users/apple/WebstormProjects/AutotradeMobile/app/(tabs)/stock/price.tsx"
     },
     "AutotradeMobile": {
       "phase": "do",
@@ -77,9 +92,9 @@
       "documents": {},
       "timestamps": {
         "started": "2026-03-10T10:22:54.425Z",
-        "lastUpdated": "2026-05-27T13:03:35.816Z"
+        "lastUpdated": "2026-10-27T12:38:31.815Z"
       },
-      "lastFile": "/Users/apple/WebstormProjects/AutotradeMobile/hooks/useSwingData.ts"
+      "lastFile": "/Users/apple/WebstormProjects/AutotradeMobile/hooks/useGoogleAuth.ts"
     },
     "swing": {
       "phase": "do",
@@ -90,9 +105,9 @@
       "documents": {},
       "timestamps": {
         "started": "2026-03-10T10:23:02.010Z",
-        "lastUpdated": "2026-05-27T12:56:41.497Z"
+        "lastUpdated": "2026-11-02T16:00:18.704Z"
       },
-      "lastFile": "/Users/apple/WebstormProjects/AutotradeMobile/components/swing/SwingSummaryCard.tsx"
+      "lastFile": "/Users/apple/WebstormProjects/AutotradeMobile/app/(tabs)/swing/pool.tsx"
     },
     "contexts": {
       "phase": "do",
@@ -103,7 +118,7 @@
       "documents": {},
       "timestamps": {
         "started": "2026-03-13T07:19:16.736Z",
-        "lastUpdated": "2026-05-10T04:22:57.580Z"
+        "lastUpdated": "2026-09-19T14:35:29.633Z"
       },
       "lastFile": "/Users/apple/WebstormProjects/AutotradeMobile/contexts/backEndApi.ts"
     },
@@ -130,9 +145,9 @@
       "documents": {},
       "timestamps": {
         "started": "2026-03-16T05:00:36.056Z",
-        "lastUpdated": "2026-05-30T08:13:49.151Z"
+        "lastUpdated": "2026-09-19T14:41:30.588Z"
       },
-      "lastFile": "/Users/apple/WebstormProjects/AutotradeMobile/components/ranking/RankingListItem.tsx"
+      "lastFile": "/Users/apple/WebstormProjects/AutotradeMobile/components/ranking/RankingTabSelector.tsx"
     },
     "(tabs)": {
       "phase": "do",
@@ -143,7 +158,7 @@
       "documents": {},
       "timestamps": {
         "started": "2026-03-16T05:01:11.294Z",
-        "lastUpdated": "2026-05-30T09:27:02.393Z"
+        "lastUpdated": "2026-09-19T14:43:35.056Z"
       },
       "lastFile": "/Users/apple/WebstormProjects/AutotradeMobile/app/(tabs)/home.tsx"
     },
@@ -179,7 +194,7 @@
       "documents": {},
       "timestamps": {
         "started": "2026-03-21T05:43:47.558Z",
-        "lastUpdated": "2026-03-29T12:22:49.598Z"
+        "lastUpdated": "2026-09-19T14:47:55.011Z"
       },
       "lastFile": "/Users/apple/WebstormProjects/AutotradeMobile/app/account/add.tsx"
     },
@@ -192,7 +207,7 @@
       "documents": {},
       "timestamps": {
         "started": "2026-03-21T07:53:33.203Z",
-        "lastUpdated": "2026-05-27T12:14:07.932Z"
+        "lastUpdated": "2026-09-19T14:47:27.913Z"
       },
       "lastFile": "/Users/apple/WebstormProjects/AutotradeMobile/app/(tabs)/user/notifications.tsx"
     },
@@ -307,6 +322,71 @@
       "startedAt": "2026-05-10T00:00:00.000Z",
       "archivedAt": "2026-05-10T15:00:00.000Z",
       "archivedTo": "docs/archive/2026-05/swing-sell-all/"
+    },
+    "trade_history": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-08-27T12:40:40.776Z",
+        "lastUpdated": "2026-08-27T12:45:43.903Z"
+      },
+      "lastFile": "/Users/apple/IdeaProjects/AutoTrader/app/domain/trade_history/service.py"
+    },
+    "trading": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-08-27T12:46:06.745Z",
+        "lastUpdated": "2026-08-27T12:47:36.897Z"
+      },
+      "lastFile": "/Users/apple/IdeaProjects/AutoTrader/app/domain/swing/trading/order_executor.py"
+    },
+    "scratchpad": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-09-12T12:17:04.264Z",
+        "lastUpdated": "2026-09-12T12:17:30.483Z"
+      },
+      "lastFile": "/private/tmp/claude-501/-Users-apple-WebstormProjects-AutotradeMobile/73496cb5-80be-42b7-9469-1c61c264606c/scratchpad/gen-icon.js"
+    },
+    "(auth)": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-09-19T14:36:32.344Z",
+        "lastUpdated": "2026-09-19T14:36:42.767Z"
+      },
+      "lastFile": "/Users/apple/WebstormProjects/AutotradeMobile/app/(auth)/login.tsx"
+    },
+    "plugins": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-10-20T17:05:23.803Z",
+        "lastUpdated": "2026-10-20T17:05:54.211Z"
+      },
+      "lastFile": "/Users/apple/WebstormProjects/AutotradeMobile/plugins/withoutPushEntitlement.js"
     }
   },
   "pipeline": {
@@ -317,7 +397,7 @@
   "session": {
     "startedAt": "2026-02-28T07:14:59.049Z",
     "onboardingCompleted": false,
-    "lastActivity": "2026-05-30T09:27:02.393Z"
+    "lastActivity": "2026-11-02T16:05:21.016Z"
   },
   "history": [
     {
@@ -3578,6 +3658,1446 @@
     {
       "timestamp": "2026-05-30T09:27:02.393Z",
       "feature": "(tabs)",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-10T13:02:47.332Z",
+      "feature": "contexts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T09:48:31.908Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T11:16:41.126Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T11:17:56.385Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T11:18:24.341Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T11:19:00.541Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T11:19:26.001Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T12:51:34.743Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T12:51:41.318Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T12:51:45.188Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T12:51:56.218Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T12:52:01.405Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T12:52:07.484Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T12:52:20.803Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T12:52:31.506Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-06-24T12:52:40.022Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-11T12:03:59.791Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-11T12:04:18.889Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-11T12:04:36.369Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:42:46.465Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:42:53.879Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:43:01.145Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:43:07.664Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:43:13.879Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:43:19.364Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:43:26.339Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:43:30.831Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:43:35.575Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:43:48.042Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:43:54.072Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:44:00.547Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:44:06.025Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:44:11.642Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:44:16.830Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:44:21.319Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:44:29.293Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:44:36.179Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:44:47.857Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:44:55.148Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:44:59.991Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:45:06.203Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:45:18.061Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:45:31.595Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-26T16:45:40.200Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-27T12:40:40.776Z",
+      "feature": "trade_history",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-27T12:42:32.034Z",
+      "feature": "trade_history",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-27T12:44:58.677Z",
+      "feature": "trade_history",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-27T12:45:08.201Z",
+      "feature": "trade_history",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-27T12:45:26.134Z",
+      "feature": "trade_history",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-27T12:45:43.903Z",
+      "feature": "trade_history",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-27T12:46:06.745Z",
+      "feature": "trading",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-27T12:46:14.538Z",
+      "feature": "trading",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-27T12:46:25.069Z",
+      "feature": "trading",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-27T12:46:32.246Z",
+      "feature": "trading",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-27T12:46:43.035Z",
+      "feature": "trading",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-27T12:47:11.247Z",
+      "feature": "trading",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-27T12:47:27.125Z",
+      "feature": "trading",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-08-27T12:47:36.897Z",
+      "feature": "trading",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-12T12:17:04.264Z",
+      "feature": "scratchpad",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-12T12:17:30.483Z",
+      "feature": "scratchpad",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-14T16:41:34.184Z",
+      "feature": "contexts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:11:27.197Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:12:16.563Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:12:20.499Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:12:25.814Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:14:35.547Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:14:39.464Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:14:43.234Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:14:50.185Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:14:54.107Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:15:57.158Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:16:00.129Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:16:03.244Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:16:07.184Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:16:10.250Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-17T14:16:12.828Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T13:22:55.372Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T13:22:58.542Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T13:23:03.055Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T13:23:10.279Z",
+      "feature": "contexts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T13:23:15.504Z",
+      "feature": "contexts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T13:23:20.135Z",
+      "feature": "contexts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T13:23:37.805Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T13:23:43.591Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T13:23:53.547Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T13:24:07.420Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T13:24:11.632Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T13:24:14.713Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T13:24:20.927Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T13:24:29.321Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:33:36.237Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:33:53.484Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:34:25.261Z",
+      "feature": "contexts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:34:38.947Z",
+      "feature": "contexts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:35:00.980Z",
+      "feature": "contexts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:35:06.712Z",
+      "feature": "contexts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:35:16.360Z",
+      "feature": "contexts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:35:20.261Z",
+      "feature": "contexts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:35:29.633Z",
+      "feature": "contexts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:35:46.256Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:35:49.939Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:35:53.975Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:36:00.955Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:36:32.344Z",
+      "feature": "(auth)",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:36:39.273Z",
+      "feature": "(auth)",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:36:42.767Z",
+      "feature": "(auth)",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:36:56.488Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:37:00.340Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:37:03.580Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:37:08.849Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:37:12.715Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:37:15.849Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:37:20.985Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:37:24.970Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:37:52.416Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:37:56.753Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:38:00.968Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:38:04.812Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:38:09.767Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:38:13.550Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:38:18.247Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:38:23.943Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:38:29.581Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:38:56.878Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:39:06.848Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:39:21.035Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:39:48.077Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:39:51.349Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:39:56.737Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:40:03.269Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:40:07.572Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:40:11.458Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:40:18.240Z",
+      "feature": "ranking",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:40:22.458Z",
+      "feature": "ranking",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:40:25.935Z",
+      "feature": "ranking",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:40:32.986Z",
+      "feature": "ranking",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:40:39.625Z",
+      "feature": "ranking",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:41:01.131Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:41:05.486Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:41:09.875Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:41:13.709Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:41:17.196Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:41:21.268Z",
+      "feature": "ranking",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:41:30.588Z",
+      "feature": "ranking",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:41:40.400Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:41:47.679Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:41:59.237Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:42:04.168Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:42:07.100Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:42:11.999Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:42:41.072Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:42:45.658Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:42:51.183Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:43:00.210Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:43:04.850Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:43:08.364Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:43:14.065Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:43:29.747Z",
+      "feature": "(tabs)",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:43:35.056Z",
+      "feature": "(tabs)",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:43:47.134Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:43:51.550Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:43:57.534Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:44:09.202Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:44:16.040Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:44:26.924Z",
+      "feature": "user",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:44:30.232Z",
+      "feature": "user",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:44:35.327Z",
+      "feature": "user",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:44:40.954Z",
+      "feature": "user",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:44:45.505Z",
+      "feature": "user",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:44:55.675Z",
+      "feature": "user",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:45:00.863Z",
+      "feature": "user",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:45:14.693Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:45:20.290Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:45:24.629Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:45:29.000Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:45:37.419Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:45:59.853Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:46:04.464Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:46:18.590Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:46:22.639Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:46:28.569Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:46:32.738Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:46:37.286Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:46:43.334Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:46:46.812Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:46:53.559Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:47:22.222Z",
+      "feature": "user",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:47:27.913Z",
+      "feature": "user",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:47:36.779Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:47:42.207Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:47:55.011Z",
+      "feature": "account",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:49:11.794Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:49:19.636Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:59:13.583Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:59:18.343Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:59:24.020Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:59:28.512Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-19T14:59:35.226Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T14:57:22.402Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T14:57:26.977Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T14:57:31.771Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:03:17.286Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:03:24.400Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:03:29.703Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:03:36.371Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:03:39.214Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:03:42.970Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:03:52.047Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:03:56.665Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:03:59.219Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:04:01.530Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:04:04.940Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:04:09.861Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:04:12.314Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:04:15.248Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:04:20.289Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:04:26.834Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:11:18.352Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:11:29.028Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:11:33.035Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:11:37.804Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:11:42.666Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:11:48.955Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:11:54.957Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:11:58.488Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:12:27.468Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-21T15:12:30.785Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-29T13:08:23.895Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-10-20T17:05:23.803Z",
+      "feature": "plugins",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-10-20T17:05:54.211Z",
+      "feature": "plugins",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-10-27T12:38:27.194Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-10-27T12:38:31.717Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-10-27T12:38:31.815Z",
+      "feature": "AutotradeMobile",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-11-02T15:53:33.201Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-11-02T15:53:33.264Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-11-02T16:00:13.485Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-11-02T16:00:18.704Z",
+      "feature": "swing",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-11-02T16:05:16.601Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-11-02T16:05:20.907Z",
+      "feature": "stock",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-11-02T16:05:21.016Z",
+      "feature": "stock",
       "phase": "do",
       "action": "updated"
     }
