@@ -28,7 +28,26 @@ const getItemCode = (item: RankItem, tab: RankingTab): string => {
     return (item as FluctuationRankItem).stck_shrn_iscd;
 };
 
+/**
+ * 순위 화면 진입점 — 모의투자 계좌에서는 순위를 제공하지 않는다.
+ * 모의 앱키는 실전 도메인 시세 TR(순위)을 거절하고(2026-12-28 국내 등락률 실측), TR 마다 거절 여부가 달라
+ * 일부 탭만 막는 것보다 계좌 단위로 끈다. 본문을 별도 컴포넌트로 나눈 이유: 모의 계좌에서는 조회 훅·효과가 아예 실행되지 않게 하기 위해서다
+ * (조건부 return 을 훅 사이에 두면 훅 순서가 깨진다). 계좌를 바꾸면 본문이 새로 마운트되어 실전 계좌에서 다시 조회한다.
+ */
 export default function HomeScreen() {
+    const account = useAccountStore((s) => s.account);
+    if (account?.SIMULATION_YN === 'Y') {
+        return (
+            <View style={[styles.container, styles.emptyContainer]}>
+                <Text style={styles.emptyText}>모의투자에서는 순위를 제공하지 않습니다</Text>
+                <Text style={styles.simulationNoticeSub}>실전 계좌를 선택하면 순위를 볼 수 있습니다</Text>
+            </View>
+        );
+    }
+    return <RankingContent />;
+}
+
+function RankingContent() {
     const [activeTab, setActiveTab] = useState<RankingTab>('fluctuation');
     const [refreshing, setRefreshing] = useState(false);
 
@@ -43,24 +62,9 @@ export default function HomeScreen() {
 
     const mrktCode = useMarketStore((s) => s.mrktCode);
     const isOverseas = useMarketStore((s) => s.isOverseas);
-    const account = useAccountStore((s) => s.account);
-    const isSimulation = account?.SIMULATION_YN === 'Y';
 
     // 랭킹 API에 넘길 시장코드: 미국이면 선택한 거래소(NYS/NAS/AMS), 국내면 'J'
     const rankMrkt = isOverseas ? rankingExcd : mrktCode;
-
-    // 모의투자: 거래량+체결강도 비활성
-    const disabledTabs: RankingTab[] = useMemo(() => {
-        const disabled: RankingTab[] = [];
-        if (isSimulation) disabled.push('volume', 'volume_power');
-        return disabled;
-    }, [isSimulation]);
-
-    const simulationBanner = isSimulation && !isOverseas ? (
-        <View style={styles.simulationBanner}>
-            <Text style={styles.simulationBannerText}>모의투자에서는 거래량/체결강도 순위를 지원하지 않습니다</Text>
-        </View>
-    ) : null;
 
     // 미국: 거래소별 랭킹 선택 (뉴욕/나스닥/아멕스)
     const exchangeSelector = isOverseas ? (
@@ -85,13 +89,6 @@ export default function HomeScreen() {
     const fluctuation = useFluctuationRank();
     const volume = useVolumeRank();
     const volumePower = useVolumePowerRank();
-
-    // 비활성 탭에 있으면 등락률 탭으로 강제 이동
-    useEffect(() => {
-        if (disabledTabs.includes(activeTab)) {
-            setActiveTab('fluctuation');
-        }
-    }, [disabledTabs]);
 
     const isFirstMount = useRef(true);
 
@@ -300,8 +297,7 @@ export default function HomeScreen() {
     if (isLoading && allData.length === 0 && !refreshing) {
         return (
             <View style={styles.container}>
-                <RankingTabSelector activeTab={activeTab} onTabChange={setActiveTab} disabledTabs={disabledTabs} />
-                {simulationBanner}
+                <RankingTabSelector activeTab={activeTab} onTabChange={setActiveTab} />
                 {exchangeSelector}
                 <View style={styles.loadingContainer}>
                     <ActivityIndicator size="large" color={Colors.primary} />
@@ -312,8 +308,7 @@ export default function HomeScreen() {
 
     return (
         <View style={styles.container}>
-            <RankingTabSelector activeTab={activeTab} onTabChange={setActiveTab} disabledTabs={disabledTabs} />
-            {simulationBanner}
+            <RankingTabSelector activeTab={activeTab} onTabChange={setActiveTab} />
             {exchangeSelector}
             {allData.length === 0 ? (
                 <View style={styles.emptyContainer}>
@@ -360,16 +355,10 @@ const styles = StyleSheet.create({
         fontSize: FontSizes.lg,
         color: Colors.textSecondary,
     },
-    simulationBanner: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        backgroundColor: '#F0F4FF',
-        paddingVertical: Spacing.sm,
-        paddingHorizontal: Spacing.md,
-    },
-    simulationBannerText: {
+    simulationNoticeSub: {
+        marginTop: Spacing.sm,
         fontSize: FontSizes.sm,
-        color: Colors.textSecondary,
+        color: Colors.textMuted,
     },
     exchangeRow: {
         flexDirection: 'row',
